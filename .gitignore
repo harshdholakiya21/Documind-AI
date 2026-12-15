@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+
+# Runtime storage
+backend/storage/
+*.faiss
+*.pkl
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
