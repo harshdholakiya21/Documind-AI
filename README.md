@@ -98,3 +98,9 @@ When hosting DocuMind AI publicly, three safeguards protect your Gemini API cred
 
 - **Lightweight Production Dependencies:** [backend/requirements-prod.txt](backend/requirements-prod.txt) excludes `torch` and `sentence-transformers` so Render installs quickly and fits within 512 MB RAM. With `EMBEDDING_PROVIDER=auto` and `GEMINI_API_KEY` set, DocuMind uses `gemini-embedding-001` (`384` dims) with zero PyTorch overhead (and falls back cleanly to a pure-NumPy hash embedder if no key is set).
 - **Cold-Start Protection:** The React client pre-warms `/api/health` on load, retries transient `502`/`503`/`504` wake-up responses, and shows a wake-up status banner. You can optionally add a free UptimeRobot/cron ping to `https://<your-render-url>/api/health` every 10–14 minutes to prevent sleep during demos.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, test/build checks, and commit guidelines.
