@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -38,7 +39,10 @@ class Settings(BaseSettings):
     DEMO_ACCESS_CODE: str = ""
 
     # RAG settings
+    EMBEDDING_PROVIDER: Literal["auto", "gemini", "sentence_transformers", "hash"] = "auto"
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+    GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
+    EMBEDDING_DIM: int = Field(default=384, ge=64, le=3072)
     CHUNK_SIZE: int = Field(default=700, ge=100, le=4000)
     CHUNK_OVERLAP: int = Field(default=120, ge=0, le=1000)
     TOP_K: int = Field(default=5, ge=1, le=20)

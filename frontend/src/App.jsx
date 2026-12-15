@@ -8,7 +8,7 @@ import ChatWorkspace from "./components/ChatWorkspace";
 import SourceInspector from "./components/SourceInspector";
 
 function Workspace() {
-  const { user, logout } = useAuth();
+  const { user, logout, serverState } = useAuth();
   const [documents, setDocuments] = useState([]);
   const [selectedDocIds, setSelectedDocIds] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -193,6 +193,13 @@ function Workspace() {
 
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-slate-950 text-slate-100">
+      {serverState === "waking" && (
+        <div className="px-4 py-1.5 bg-amber-500/15 border-b border-amber-500/30 text-amber-200 text-xs flex items-center justify-center gap-2">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          Waking up backend server on Render (free-tier cold start)...
+        </div>
+      )}
+
       {bannerError && (
         <div className="px-4 py-2 bg-rose-500/15 border-b border-rose-500/30 text-rose-200 text-xs flex items-center justify-between">
           <span>{bannerError}</span>

@@ -91,3 +91,10 @@ When hosting DocuMind AI publicly, three safeguards protect your Gemini API cred
 1. **BYOK (Bring Your Own Key):** Visitors can click **Use Own API Key** in the chat top bar to supply their own Gemini key (stored only in browser `localStorage` and sent via `X-Gemini-Api-Key`, never persisted on the server).
 2. **Per-User Daily Quota & Output Token Cap:** Configure `DAILY_GEMINI_QUOTA_PER_USER` (default `10`) and `GEMINI_MAX_OUTPUT_TOKENS` (default `700`) in `backend/.env`. Once a user reaches the daily server quota, DocuMind automatically falls back to free **Extractive RAG Mode** unless they supply a BYOK key.
 3. **Optional Demo Invite Code:** Set `DEMO_ACCESS_CODE` in `backend/.env` to require an invite code during account registration.
+
+---
+
+## Fast Render Free-Tier Deployment
+
+- **Lightweight Production Dependencies:** [backend/requirements-prod.txt](backend/requirements-prod.txt) excludes `torch` and `sentence-transformers` so Render installs quickly and fits within 512 MB RAM. With `EMBEDDING_PROVIDER=auto` and `GEMINI_API_KEY` set, DocuMind uses `gemini-embedding-001` (`384` dims) with zero PyTorch overhead (and falls back cleanly to a pure-NumPy hash embedder if no key is set).
+- **Cold-Start Protection:** The React client pre-warms `/api/health` on load, retries transient `502`/`503`/`504` wake-up responses, and shows a wake-up status banner. You can optionally add a free UptimeRobot/cron ping to `https://<your-render-url>/api/health` every 10–14 minutes to prevent sleep during demos.

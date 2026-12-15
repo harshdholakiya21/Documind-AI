@@ -22,7 +22,7 @@ const PIPELINE_STEPS = [
 ];
 
 export default function AuthScreen() {
-  const { login, register } = useAuth();
+  const { login, register, serverState } = useAuth();
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -199,6 +199,12 @@ export default function AuthScreen() {
             {error && (
               <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
                 {error}
+              </div>
+            )}
+
+            {serverState === "waking" && (
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+                Waking up backend server (free-tier cold start, ~15–30s)...
               </div>
             )}
 

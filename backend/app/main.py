@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import auth, chat, documents
 from app.core.config import get_settings
 from app.core.database import close_mongo_connection, connect_to_mongo
+from app.rag.embeddings import resolve_embedding_provider
 
 
 @asynccontextmanager
@@ -42,13 +43,22 @@ def create_app() -> FastAPI:
 
     @application.get("/api/health", tags=["Health"])
     async def health_check():
+        effective_embedder = resolve_embedding_provider(
+            settings.EMBEDDING_PROVIDER,
+            gemini_api_key=settings.GEMINI_API_KEY,
+        )
         return {
             "status": "ok",
             "app": settings.APP_NAME,
             "gemini_configured": bool(settings.GEMINI_API_KEY.strip()),
             "invite_code_required": bool(settings.DEMO_ACCESS_CODE.strip()),
             "daily_gemini_quota": settings.DAILY_GEMINI_QUOTA_PER_USER,
-            "embedding_model": settings.EMBEDDING_MODEL,
+            "embedding_provider": effective_embedder,
+            "embedding_model": (
+                settings.GEMINI_EMBEDDING_MODEL
+                if effective_embedder == "gemini"
+                else settings.EMBEDDING_MODEL
+            ),
         }
 
     application.include_router(auth.router)

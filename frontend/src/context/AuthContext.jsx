@@ -1,24 +1,30 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { api, setToken } from "../lib/api";
+import { api, setToken, subscribeServerStatus } from "../lib/api";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [serverState, setServerState] = useState("idle");
+
+  useEffect(() => subscribeServerStatus(setServerState), []);
 
   useEffect(() => {
     const token = localStorage.getItem("documind_token");
     if (!token) {
+      api.wakeBackend();
       setLoading(false);
       return;
     }
     api
       .me()
       .then((u) => setUser(u))
-      .catch(() => {
-        setToken(null);
-        setUser(null);
+      .catch((err) => {
+        if (err?.status === 401 || err?.status === 403) {
+          setToken(null);
+          setUser(null);
+        }
       })
       .finally(() => setLoading(false));
   }, []);
@@ -47,7 +53,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, serverState, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

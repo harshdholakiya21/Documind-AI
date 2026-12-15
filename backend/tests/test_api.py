@@ -19,6 +19,8 @@ async def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     storage_dir = tmp_path / "storage"
     monkeypatch.setenv("STORAGE_DIR", str(storage_dir))
     monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("DEMO_ACCESS_CODE", "")
+    monkeypatch.setenv("DAILY_GEMINI_QUOTA_PER_USER", "10")
     get_settings.cache_clear()
 
     mock_client = AsyncMongoMockClient()

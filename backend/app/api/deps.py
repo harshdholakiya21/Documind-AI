@@ -10,7 +10,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 from app.core.config import get_settings
 from app.core.database import get_database
 from app.core.security import decode_access_token
-from app.rag.embeddings import SentenceTransformerEmbedder
+from app.rag.embeddings import create_embedder
 from app.rag.llm import AnswerGenerator
 from app.rag.pipeline import RAGPipeline
 
@@ -28,7 +28,13 @@ def get_rag_pipeline() -> RAGPipeline:
     settings = get_settings()
     settings.uploads_path.mkdir(parents=True, exist_ok=True)
     settings.indexes_path.mkdir(parents=True, exist_ok=True)
-    embedder = SentenceTransformerEmbedder(model_name=settings.EMBEDDING_MODEL)
+    embedder = create_embedder(
+        provider=settings.EMBEDDING_PROVIDER,
+        gemini_api_key=settings.GEMINI_API_KEY,
+        gemini_embedding_model=settings.GEMINI_EMBEDDING_MODEL,
+        st_model_name=settings.EMBEDDING_MODEL,
+        dimension=settings.EMBEDDING_DIM,
+    )
     generator = AnswerGenerator(
         api_key=settings.GEMINI_API_KEY,
         model=settings.GEMINI_MODEL,
